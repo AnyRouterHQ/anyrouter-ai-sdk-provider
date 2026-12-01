@@ -1,6 +1,7 @@
 import type {
   EmbeddingModelV4,
   Experimental_DecisionModelV4 as DecisionModelV4,
+  Experimental_ExtractionModelV4 as ExtractionModelV4,
   FilesV4,
   LanguageModelV4,
   ProviderV4,
@@ -12,6 +13,7 @@ import { buildAppAttributionHeaders } from "./app-attribution"
 import { AnyRouterChatLanguageModel } from "./anyrouter-chat-language-model"
 import { AnyRouterDecisionModel } from "./anyrouter-decision-model"
 import { AnyRouterEmbeddingModel } from "./anyrouter-embedding-model"
+import { AnyRouterExtractionModel } from "./anyrouter-extraction-model"
 import { AnyRouterFiles } from "./anyrouter-files"
 import { FileReferenceCache } from "./file-reference-cache"
 import type { AnyRouterProviderSettings } from "./types"
@@ -24,6 +26,9 @@ export interface AnyRouterProvider extends ProviderV4 {
 
   /** Create a chat language model (explicit method). */
   chat(modelId: string): LanguageModelV4
+
+  /** Extraction model for `experimental_extract`. */
+  extractionModel(modelId: string): ExtractionModelV4
 
   /**
    * Low-level `@anyr/sdk` client instance.
@@ -133,6 +138,15 @@ export function createAnyRouter(options: AnyRouterProviderSettings = {}): AnyRou
     })
   }
 
+  function extractionModel(modelId: string): AnyRouterExtractionModel {
+    return new AnyRouterExtractionModel(modelId, {
+      provider: PROVIDER_ID,
+      baseURL,
+      headers: getHeaders,
+      fetch: options.fetch,
+    })
+  }
+
   function decisionModel(modelId: string): AnyRouterDecisionModel {
     return new AnyRouterDecisionModel(modelId, {
       provider: PROVIDER_ID,
@@ -161,6 +175,10 @@ export function createAnyRouter(options: AnyRouterProviderSettings = {}): AnyRou
 
     decisionModel(modelId: string): AnyRouterDecisionModel {
       return decisionModel(modelId)
+    },
+
+    extractionModel(modelId: string): ExtractionModelV4 {
+      return extractionModel(modelId)
     },
 
     // AnyRouter convenience alias

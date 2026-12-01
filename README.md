@@ -240,6 +240,28 @@ const anyrouter = createAnyRouter({
 })
 ```
 
+### Extraction (`experimental_extract`)
+
+Pass `anyrouter.extractionModel(...)` — not the chat callable — to `experimental_extract`. Requires `ai` >= 7.0.176.
+
+```ts
+import { experimental_extract as extract } from "ai"
+
+const result = await extract({
+  model: anyrouter.extractionModel("scaledown/extract-1"),
+  state: "Invoice INV-2041 from Acme Corp. Contacts: Ana, Bo.",
+  fields: {
+    invoiceNumber: { type: "text", instructions: "The invoice number" },
+    contacts: { type: "list", items: "text", instructions: "Contact names" },
+  },
+})
+
+console.log(result.answers.invoiceNumber.value) // 'INV-2041'
+console.log(result.answers.contacts.value) // ['Ana', 'Bo']
+```
+
+Each key in `fields` has a typed answer in `result.answers`; unfound values are `null`. Field types: `text`, `number`, `date`, `time`, `datetime`, `duration`, `list`. Extraction calls are proxied to `POST {baseURL}/extract`.
+
 ## Provider methods
 
 | Method | Returns | Description |
@@ -249,6 +271,7 @@ const anyrouter = createAnyRouter({
 | `anyrouter.languageModel(modelId)` | `LanguageModelV4` | Alias for `.chat()` (ProviderV4 interface) |
 | `anyrouter.embeddingModel(modelId)` | `EmbeddingModelV4` | Text embedding model |
 | `anyrouter.decisionModel(modelId)` | `DecisionModelV4` | Decision model for `experimental_decide` (Choice, Score, Boolean) |
+| `anyrouter.extractionModel(modelId)` | `ExtractionModelV4` | Extraction model for `experimental_extract` (typed field extraction from text, images, and PDFs) |
 | `anyrouter.client` | `AnyRouter` | Raw `@anyr/sdk` client (escape hatch) |
 
 ## Default export
