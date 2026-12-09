@@ -462,6 +462,36 @@ describe("AnyRouterChatLanguageModel.doGenerate()", () => {
   })
 })
 
+describe("AnyRouterChatLanguageModel response_format", () => {
+  it("sends json_schema with strict: false", async () => {
+    let capturedBody: Record<string, unknown> = {}
+    const fetchMock: typeof globalThis.fetch = async (_url, init) => {
+      capturedBody = JSON.parse(init?.body as string)
+      return new Response(
+        JSON.stringify({
+          id: "gen-1",
+          model: "interfaze/interfaze-beta",
+          choices: [{ message: { content: "{}" }, finish_reason: "stop" }],
+          usage: { prompt_tokens: 1, completion_tokens: 1 },
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      )
+    }
+    const ar = createAnyRouter({ apiKey: "test-test", fetch: fetchMock })
+    await ar("interfaze/interfaze-beta").doGenerate({
+      prompt: makePrompt("hi"),
+      responseFormat: {
+        type: "json",
+        name: "out",
+        schema: { type: "object", properties: { a: { type: "string" } } },
+      },
+    })
+    const rf = capturedBody.response_format as { type: string; json_schema: { strict: boolean } }
+    expect(rf.type).toBe("json_schema")
+    expect(rf.json_schema.strict).toBe(false)
+  })
+})
+
 describe("AnyRouterChatLanguageModel.doStream()", () => {
   // reflection/beam-1.0 (Hermes upstream) sends `usage: null` and
   // `tool_calls: null` on every non-final chunk, as OpenAI does with

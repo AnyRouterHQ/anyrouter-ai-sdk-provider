@@ -379,7 +379,9 @@ function buildResponseFormat(
           name: responseFormat.name ?? "response",
           description: responseFormat.description,
           schema: responseFormat.schema,
-          strict: true,
+          // Interfaze documents json_schema with strict: false; strict: true makes
+          // that hop answer in prose instead of JSON.
+          strict: false,
         },
       }
     }
