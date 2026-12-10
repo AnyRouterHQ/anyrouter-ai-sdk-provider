@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.9](https://github.com/AnyRouterHQ/anyrouter-ai-sdk-provider/compare/v0.1.8...v0.1.9) (2026-12-10)
+
+
+### ✨ Features
+
+* add extraction model for experimental_extract ([54cdff1](https://github.com/AnyRouterHQ/anyrouter-ai-sdk-provider/commit/54cdff1e5da0d318fe45d4ad00dc19bdfc0d08f5))
+
+
+### 🐛 Bug Fixes
+
+* **provider:** send json_schema with strict false ([#3](https://github.com/AnyRouterHQ/anyrouter-ai-sdk-provider/issues/3)) ([e00e1e6](https://github.com/AnyRouterHQ/anyrouter-ai-sdk-provider/commit/e00e1e604a3dad21179438358c3cdf57028611b4))
+
 ## [0.1.8](https://github.com/AnyRouterHQ/anyrouter-ai-sdk-provider/compare/v0.1.7...v0.1.8) (2026-11-07)
 
 
