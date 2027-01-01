@@ -1,6 +1,6 @@
 # @anyr/ai-sdk-provider
 
-The [AnyRouter](https://anyrouter.dev) provider for the [Vercel AI SDK](https://ai-sdk.dev).
+The [AnyRouter](https://anyrouter.dev/?utm_source=github&utm_medium=readme&utm_campaign=anyrouter-ai-sdk-provider) provider for the [Vercel AI SDK](https://ai-sdk.dev).
 
 Call every model on the AnyRouter gateway through the standard AI SDK
 interface — `generateText`, `streamText`, `generateObject`, `embedMany`,
